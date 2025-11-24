@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Hero */
+.hero {
+  background-image: url('/assets/background.webp');
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 0 15px; 
+}
+
+.hero .logo {
+  width: 120px; 
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 1.8rem; 
+  max-width: 90%; 
+}
+
+.hero p {
+  font-size: 1rem;
+  margin: 15px 0;
+  max-width: 85%;
+}
+
+.hero button {
+  padding: 12px 25px; 
+  background: blue;
+  color: white;
+  border: none;
+  border-radius: 5px; 
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin-top: 15px; 
+}
+
+@media (min-width: 360px) {
+  .hero h1 { 
+    font-size: 2.2rem; 
+  }
+  .hero p { 
+    font-size: 1.1rem; 
+  }
+  .hero .logo {
+    width: 150px; 
+  }
+}
+
+@media (min-width: 768px) {
+  .hero h1 { font-size: 2.5rem; }
+  .hero p { font-size: 1.2rem; }
+}
+
+@media (min-width: 1024px) {
+  .hero h1 { font-size: 3rem; }
+  .hero p { font-size: 1.5rem; }
+}
+
+@media (min-width: 1920px) {
+  .hero { max-width: 1920px; margin: 0 auto; }
+}
+
+/* About */
+.about {
+  padding: 50px 15px;
+  text-align: center;
+}
+
+.about .advantages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about .advantages {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+}
+
+@media (min-width: 1920px) {
+  .about { max-width: 1920px; margin: 0 auto; padding: 50px 0; }
+}
+
+/* HowItWorks */
+.how-it-works {
+  padding: 50px 15px;
+  background: #f0f0f0;
+  text-align: center;
+}
+
+.how-it-works .steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.how-it-works .steps > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 300px;
+}
+
+.how-it-works .step-img {
+  width: 150px; 
+  height: auto;
+  object-fit: cover; 
+  margin-bottom: 10px; 
+  border-radius: 8px; 
+}
+
+@media (min-width: 768px) {
+  .how-it-works .steps {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 30px;
+  }
+
+  .how-it-works .step-img {
+    width: 200px; 
+  }
+}
+
+@media (min-width: 1920px) {
+  .how-it-works { max-width: 1920px; margin: 0 auto; padding: 50px 0; }
+  .how-it-works .step-img {
+    width: 250px; 
+  }
+}
+
+/* Pricing */
+.pricing {
+  padding: 50px 15px;
+  text-align: center;
+}
+
+.pricing .plans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pricing .plan {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 10px;
+  width: 100%; /* Установил 100% на мобильном, чтобы не вызывать скролл */
+  max-width: 350px; 
+}
+
+@media (min-width: 768px) {
+  .pricing .plans {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .pricing .plan { 
+    width: 30%; 
+    max-width: none;
+  }
+}
+
+@media (min-width: 1920px) {
+  .pricing { max-width: 1920px; margin: 0 auto; padding: 50px 0; }
+}
+
+/* ContactForm */
+.contact-form {
+  padding: 50px 15px;
+  text-align: center;
+}
+
+.contact-form form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact-form input, .contact-form textarea {
+  display: block;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.contact-form button {
+  padding: 10px 20px;
+  background: blue;
+  color: white;
+  border: none;
+  border-radius: 5px; 
+}
+
+@media (min-width: 1920px) {
+  .contact-form { max-width: 1920px; margin: 0 auto; padding: 50px 0; }
+}
+
+/* Footer */
+.footer {
+  padding: 20px 15px;
+  background: #333;
+  color: white;
+  text-align: center;
+}
+
+.footer .social a {
+  color: white;
+  margin: 0 10px;
+}
+
+@media (min-width: 1920px) {
+  .footer { max-width: 1920px; margin: 0 auto; padding: 20px 0; }
+}
