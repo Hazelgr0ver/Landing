@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 const ContactForm = () => {
-  const [formData, setFormData] = useState({ name: '', phone: '', email: '', telegram: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', phone: '', email: '' }); 
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -9,39 +9,54 @@ const ContactForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const { name, phone, email, telegram, message } = formData;
-    const contactInfo = `Контакты: Телефон: ${phone || 'не указан'}, Email: ${email || 'не указан'}, Telegram: ${telegram || 'не указан'}`;
-    const text = `Новая заявка:\nИмя: ${name}\n${contactInfo}\nСообщение: ${message}`;
-
-    const botToken = import.meta.env.VITE_BOT_TOKEN; // Тут напишем нужные тоекены
-    const chatId = import.meta.env.VITE_CHAT_ID;
-    const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
-
-    try {
-      const response = await fetch(url);
-      if (response.ok) {
-        alert('Заявка отправлена!');
-        setFormData({ name: '', phone: '', email: '', telegram: '', message: '' });
-      } else {
-        alert('Ошибка отправки.');
-      }
-    } catch (error) {
-      console.error('Ошибка:', error);
-      alert('Произошла ошибка.');
-    }
+    alert('Кнопка нажата (демо)');
   };
 
   return (
-    <section className="contact-form">
-      <h2>Обратная связь (H2)</h2>
-      <form onSubmit={handleSubmit}>
-        <input type="text" name="name" placeholder="Имя" value={formData.name} onChange={handleChange} required />
-        <input type="tel" name="phone" placeholder="Телефон" value={formData.phone} onChange={handleChange} />
-        <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} />
-        <input type="text" name="telegram" placeholder="Telegram (@username)" value={formData.telegram} onChange={handleChange} />
-        <textarea name="message" placeholder="Сообщение" value={formData.message} onChange={handleChange} required />
-        <button type="submit">Отправить</button>
-      </form>
+    <section className="contact-section">
+      {/* Темный фон */}
+      <div className="cf__bg" />
+
+      {/* Левый блок */}
+      <div className="cf__left">
+        <div className="cf__slogan-line cf__slogan-line--1">Перестань стесняться</div>
+        <div className="cf__slogan-line cf__slogan-line--2">и развивай свое творчество с</div>
+        
+        {/* Голубой овал с названием компании */}
+        <div className="cf__company-oval">
+          <span>Название Компании</span>
+        </div>
+        
+        {/* Блок контактов */}
+        <div className="cf__contact-info-block">
+          <p className="cf__contact-info-title">По вопросам свяжитесь с нами:</p>
+          <img className="cf__contact-icon cf__icon-1" src="/assets/contact-icon-1.webp" alt="Phone" />
+          <img className="cf__contact-icon cf__icon-2" src="/assets/contact-icon-2.webp" alt="Mail" />
+          <img className="cf__contact-icon cf__icon-3" src="/assets/contact-icon-3.webp" alt="Telegram" />
+        </div>
+      </div>
+
+      {/* Правый блок - Форма */}
+      <div className="cf__right">
+        <form className="cf__form" onSubmit={handleSubmit}>
+          <div className="cf__input-container cf__input-container--name">
+            <input type="text" name="name" placeholder="Ваше имя" value={formData.name} onChange={handleChange} className="cf__input-field" required />
+          </div>
+          <div className="cf__input-container cf__input-container--phone">
+            <input type="tel" name="phone" placeholder="Ваш номер телефона" value={formData.phone} onChange={handleChange} className="cf__input-field" />
+          </div>
+          <div className="cf__input-container cf__input-container--email">
+            <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} className="cf__input-field" required />
+          </div>
+          <div className="cf__consent-container">
+            <div className="cf__checkbox"></div>
+            <div className="cf__consent-text">
+              Я согласен/на с <a href="#" className="cf__consent-link">политикой конфиденциальности</a> и правилами обработки персональных данных
+            </div>
+          </div>
+          <button type="submit" className="cf__submit-button">Начать сейчас</button>
+        </form>
+      </div>
     </section>
   );
 };
