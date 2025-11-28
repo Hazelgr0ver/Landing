@@ -19,7 +19,7 @@ const Header = () => {
         <a href="#partners">Партнеры</a>
       </nav>
       <div className="header-title">
-        <img src="https://placehold.co/21x17" alt="Иконка" loading="lazy" />
+        <img src="/assets/tg-icon-header.webp" alt="Иконка" loading="lazy" />
         <span>{'{название мини-аппа}'}</span>
       </div>
       <button className="header-cta">Попробовать</button>

@@ -22,8 +22,6 @@ const Advantages = () => {
           <p>Преимущества</p>
         </div>
       </div>
-      <img src="/assets/real-banner.webp" alt="Баннер преимуществ которого пока нет" loading="lazy" className="advantage-img" /> {/* Замена placeholder на реальный путь */}
-      <button className="advantage-cta">Купить в рассрочку(кнопка которая возможно пригодится)</button>
     </section>
   );
 };
