@@ -10,358 +10,322 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-/* --- СЕКЦИЯ HERO --- */
+/* --- СЕКЦИЯ HERO (ФОН) --- */
 .hero {
-    /* Фон, растянутый на 100% ширины экрана */
     background-image: url('/assets/pricing-background.webp');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    
-    /* 🔥 КЛЮЧЕВОЙ ТРЮК ДЛЯ РАСТЯЖЕНИЯ ФОНА НА 100% ВИДЕОПОРТА */
     width: 100vw; 
     margin-left: calc(50% - 50vw); 
-    position: relative; /* Для контекста z-index и позиционирования */
-    
+    position: relative; 
     height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center; /* Центрируем контент вертикально */
-    align-items: center;    /* Центрируем контент горизонтально */
-    color: white; /* Цвет текста по умолчанию */
+    justify-content: center;
+    align-items: center; 
+    color: white; 
     padding: 0 15px;
     box-sizing: border-box;
 }
-
-/* --- КОНТЕНТ (ТЕКСТ и РАМКИ) --- */
 .hero-content {
     position: relative; 
-    text-align: center;
-    width: 90%; /* Ширина контента внутри Hero */
-    max-width: 900px; /* Ограничиваем контент для читаемости */
-    min-height: 500px; /* Минимальная высота, чтобы рамки могли позиционироваться */
-    margin-top: -50px; /* Небольшой сдвиг вверх для лучшего центрирования */
-}
-
-/* 1. Заголовок 1 */
-.hero-title-main {
-    font-size: 3.5rem; /* ~56px */
-    color: #2E2E2E;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    line-height: 1.2;
-    margin: 10px 0;
-}
-
-/* 2. Заголовок 2 */
-.hero-title-secondary {
-    font-size: 3.8rem; /* ~61px */
-    color: #2E2E2E;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    line-height: 1.2;
-    margin-top: -10px; 
-    margin-bottom: 20px;
-}
-
-/* 3. Описание */
-.hero-description {
     width: 100%;
-    max-width: 600px; 
-    margin: 0 auto;
+    max-width: 1440px; 
+    height: 100%; 
 }
-
-.hero-description p {
+.hero-title-main {
+    position: absolute;
+    left: 18.7%; 
+    top: 22.8vh; 
     color: #2E2E2E;
-    font-size: 1.4rem; /* ~22px */
+    font-size: clamp(30px, 4.04vw, 68.23px);
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    line-height: 1.4;
-    margin: 5px 0;
+    text-transform: uppercase;
+    line-height: 1.35;
+    z-index: 10;
 }
-
-/* --- ДЕКОРАТИВНЫЕ РАМКИ --- */
+.hero-title-secondary {
+    color: #2E2E2E;
+    font-size: clamp(30px, 4.04vw, 73.23px);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.3;
+    z-index: 10;
+    white-space: nowrap; 
+    max-width: 95%; 
+}
 .hero-deco-1, .hero-deco-2 {
     position: absolute;
-    height: 90px; /* Фиксированная высота */
+    height: 6.27vw; 
     border-radius: 62.74px;
-    z-index: -1; 
     box-sizing: border-box;
 }
-
-/* Серая рамка (1) */
 .hero-deco-1 {
-    width: 80%; /* Адаптивная ширина */
-    left: 50%; 
-    transform: translateX(-50%); /* Центрирование по горизонтали */
-    top: 20%; /* Адаптивное позиционирование по вертикали */
+    left: 18.2%; 
+    top: 33.8vh; 
+    width: 48.27%;
+    height: 6.27vw; 
     border: 2.11px #727272 solid;
+    z-index: 5;
 }
-
-/* Зеленая рамка (2) */
 .hero-deco-2 {
+    left: 30.93%; 
+    top: 33.8vh; 
+    width: 63%; 
+    height: 6.27vw;
     background: #D9FFA7;
-    width: 60%; 
-    left: 50%;
-    transform: translateX(-50%); /* Центрирование по горизонтали */
-    top: 25%; 
     border: 2.11px #2E2E2E solid;
+    z-index: 6; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-/* --- МЕДИА-ЗАПРОСЫ (АДАПТАЦИЯ) --- */
+.hero-description-line-1 {
+    white-space: nowrap; 
+}
 
-@media (max-width: 768px) {
-    /* Снижаем размеры шрифтов для мобильных устройств */
-    .hero-title-main { font-size: 2rem; }
-    .hero-title-secondary { font-size: 2.4rem; }
-    .hero-description p { font-size: 1rem; }
+.hero-description-container {
+    position: absolute;
+    left: 22.36%;
     
-    /* Уменьшаем высоту и ширину рамок */
+    top: calc(35.8vh + 6.27vw);
+    
+    width: 43.07%;
+    height: auto; 
+    z-index: 10;
+}
+.hero-description-line-1, .hero-description-line-2 {
+    color: #2E2E2E;
+    font-size: 1.87vw; 
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    word-wrap: break-word;
+}
+.hero-description-line-2 {
+    margin-left: 50%; 
+    white-space: nowrap; 
+}
+@media (max-width: 768px) {
+    .hero-title-main { 
+        top: 15vh; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        text-align: center;
+    }
     .hero-deco-1, .hero-deco-2 {
-        height: 60px;
-        width: 90%; 
+        top: 25vh; 
+        height: 8vw; 
+        width: 90%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .hero-description-container {
+        top: 37vh; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        text-align: center;
+    }
+    .hero-description-line-2 {
+        margin-left: 10%; 
+    }
+}
+@media (min-width: 1440px) {
+    .hero-deco-1 {
+        width: 695.08px;
+        left: 262.08px; 
+        height: 90.35px;
+        top: 33.8vh;
+    }
+    .hero-deco-2 { 
+        width: 907.2px;
+        left: 445.39px; 
+        height: 90.35px;
+        top: 33.8vh;
+    }
+    .hero-title-main {
+        font-size: 53.11px;
+        left: 269.28px; 
+        top: 22.8vh;
+    }
+    .hero-title-secondary {
+        font-size: 58.23px;
+    }
+    .hero-description-container {
+        left: 321.98px;
+        width: 620.20px;
+        top: 45.6vh;
+    }
+    .hero-description-line-1, .hero-description-line-2 {
+        font-size: 25.73px;
     }
     
-    /* Корректируем вертикальное позиционирование рамок */
-    .hero-deco-1 { top: 25%; }
-    .hero-deco-2 { top: 30%; }
-}
-/* About */
-.about {
-  padding: 50px 15px;
-  text-align: center;
-}
-
-.about .advantages {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .about .advantages {
-    flex-direction: row;
-    justify-content: space-around;
-  }
-}
-
-@media (min-width: 1920px) {
-  .about { max-width: 1920px; margin: 0 auto; padding: 50px 0; }
 }
 
 /* HowItWorks */
+/* --- ГЛАВНЫЙ КОНТЕЙНЕР --- */
 .how-it-works-complex {
-  /* Соответствует внешнему div (width: 1425, height: 605, position: 'relative', background: 'white', overflow: 'hidden') */
-  position: relative;
-  width: 100%;
-  max-width: 1425px; /* Максимальная ширина основного контента */
-  height: 605px;
-  background: white;
-  overflow: visible; /* ИЗМЕНЕНИЕ: Убрал hidden, чтобы широкий фон не обрезался */
-  margin: 0 auto;
+    position: relative;
+    width: 100%;
+    max-width: 1425px; 
+    height: 605px;
+    background: white;
+    overflow: visible; 
+    margin: 0 auto;
 }
 
+/* --- ФОН (Остается абсолютным и центрированным) --- */
 .hw-complex__bg {
-  /* Соответствует div (width: 1313, height: 540, left: 56, top: 33, background: '#2E2E2E', borderRadius: 40) */
-  position: absolute;
-  width: 90vw; /* ИЗМЕНЕНИЕ: Ширина 100% от ширины вьюпорта */
-  max-width: none; /* ИЗМЕНЕНИЕ: Снимаем ограничение max-width */
-  height: 640px;
-  left: 50%; /* Центрируем по горизонтали */
-  top: 33px;
-  transform: translateX(-50%); /* Сдвигаем влево на половину своей ширины для точного центрирования */
-  background: #2E2E2E;
-  border-radius: 40px;
+    position: absolute;
+    width: 90vw;
+    max-width: 1700px; 
+    height: 600px; 
+    left: 50%;
+    top: 30px;
+    transform: translateX(-50%);
+    background: #2E2E2E;
+    border-radius: 40px;
 }
 
+/* --- ЛЕВЫЙ БЛОК (APP PREVIEW) --- */
 .hw-complex__app-preview {
-  /* Левый блок: width: 575, height: 408, left: 107, top: 99, background: '#C4C4C4' */
-  position: absolute;
-  width: 700px;
-  height: 500px;
-  left: -50px;
-  top: 99px;
-  background: #C4C4C4;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    /* ЦЕЛЬ: Привязать к левому краю фона (50% - 0.5 * 90vw) + 10px отступ */
+    position: absolute;
+    width: 700px;
+    height: 500px;
+    
+    left: 50%;
+    transform: translateX(calc(-0.5 * 90vw + 10px)); 
+    
+    top: 84px; 
+    margin-left: 20px;
+    background: #C4C4C4;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .app-preview__title {
-  /* Текст "Мини-апп" */
-  color: black;
-  font-size: 34.80px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  line-height: 47px;
-  text-align: center;
+    color: black;
+    font-size: 34.80px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 47px;
+    text-align: center;
 }
 
+/* --- ПРАВЫЙ БЛОК (CONTENT) --- */
 .hw-complex__content {
-  /* Правый блок: left: 741, top: 102 */
-  position: absolute;
-  left: 741px;
-  top: 80px;
-  width: 535px;
+    /* ЦЕЛЬ: Привязать к левому краю фона (50% - 0.5 * 90vw) + 740px сдвиг (700px превью + 40px отступы) */
+    position: absolute;
+    width: 535px;
+    top: 80px;
+    
+    left: 54%;
+    transform: translateX(calc(-0.5 * 90vw + 740px));
 }
 
 .hw-complex__title {
-  /* Заголовок "Как Это работает?" */
-  color: white;
-  font-size: 34.80px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  line-height: 47px;
-  margin-bottom: 37px;
+    color: white;
+    font-size: 34.80px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 47px;
+    margin-bottom: 37px;
 }
 
+/* --- ШАГИ И ТЕКСТ (Остаются прежними) --- */
 .hw-complex__steps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .hw-complex-step {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 25px;
-  position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    position: relative;
 }
 
 .hw-complex-step__number-container {
-  /* Голубой круг: width: 46, height: 46, background: '#98F1FF', borderRadius: 10 */
-  width: 46px;
-  height: 46px;
-  background: #98F1FF;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
-  margin-right: 27.66px;
+    width: 46px;
+    height: 46px;
+    background: #98F1FF;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: 27.66px;
 }
 
 .hw-complex-step__number {
-  /* Номер: color: 'white', fontSize: 34.80 */
-  color: white;
-  font-size: 34.80px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  line-height: 47px;
-  transform: translateY(-2px);
+    color: white;
+    font-size: 34.80px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 47px;
+    transform: translateY(-2px);
 }
 
 .hw-complex-step__text {
-  /* Текст этапа: width: 440, color: 'white', fontSize: 18.10 */
-  width: 440px;
-  color: white;
-  font-size: 18.10px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  line-height: 23px;
-  margin: 0;
-  padding-top: 1.5px;
+    width: 440px;
+    color: white;
+    font-size: 18.10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 23px;
+    margin: 0;
+    padding-top: 1.5px;
 }
 
+/* --- КНОПКА --- */
 .hw-complex__button {
-  /* Кнопка "Попробовать": width: 205, height: 46, left: 741, top: 458.41, background: '#D9FFA7', borderRadius: 30 */
-  position: absolute;
-  top: 470.41px;
-  width: 205px;
-  height: 46px;
-  background: #D9FFA7;
-  border-radius: 30px;
-  border: none;
-  cursor: pointer;
-  
-  color: #2E2E2E;
-  font-size: 12px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  line-height: 21.70px;
-  text-align: center;
-}
-
-/* Адаптив для мобильных (от 1024px и ниже переключаем на Flexbox) */
-@media (max-width: 1024px) {
-  .how-it-works-complex {
-    height: auto;
-    padding: 30px 15px;
-  }
-
-  .hw-complex__bg {
-    position: static;
-    width: 100%;
-    height: auto;
-    padding: 20px;
-    margin: 0 auto;
-    transform: none;
-  }
-
-  .hw-complex__app-preview {
-    position: static;
-    width: 100%;
-    height: 300px;
-    margin-bottom: 30px;
-    margin-left: 0;
-  }
-
-  .hw-complex__content {
-    position: static;
-    width: 100%;
-    margin-left: 0;
+    position: absolute;
+    top: 470.41px;
+    width: 205px;
+    height: 46px;
+    background: #D9FFA7;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    
+    color: #2E2E2E;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 21.70px;
     text-align: center;
-    padding: 0 15px;
-  }
-
-  .hw-complex__title {
-    text-align: center;
-  }
-
-  .hw-complex__steps {
-    /* Центрируем список шагов */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .hw-complex-step {
-    width: 100%;
-    max-width: 400px;
-  }
-
-  .hw-complex-step__text {
-    width: auto;
-    text-align: left;
-  }
-
-  .hw-complex__button {
-    position: static;
-    margin: 30px auto 0;
-    display: block;
-  }
 }
 
-/* Адаптив для очень маленьких экранов */
-@media (max-width: 480px) {
-  .app-preview__title {
-    font-size: 24px;
-  }
 
-  .hw-complex__title {
-    font-size: 28px;
-    line-height: 35px;
-  }
+/* --- МЕДИА ЗАПРОС ДЛЯ ФИКСАЦИИ (> 1889px) --- */
+@media (min-width: 1889px) {
+    /* На очень широких экранах фон фиксируется на 1700px (850px от центра) */
+    
+    /* ФИКСИРУЕМ ЛЕВЫЙ БЛОК */
+    .hw-complex__app-preview {
+        /* Левый край фона (50% - 850px) + 10px отступ */
+        transform: translateX(calc(-850px + 10px)); 
+    }
+
+    /* ФИКСИРУЕМ ПРАВЫЙ БЛОК */
+    .hw-complex__content {
+        /* Левый край фона (50% - 850px) + 740px сдвиг */
+        transform: translateX(calc(-850px + 740px));
+    }
 }
+
 
 
 /* Pricing */
@@ -600,167 +564,242 @@ html, body {
     }
 }
 
+
 /* Header */
 .header {
-  position: relative;
-  background: white;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  padding: 10px 20px;
-  border-bottom: 1px solid #ddd;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 10;
-  box-sizing: border-box;
-  height: auto; /* Адаптивная высота */
-  gap: 10px;
-}
-
-.header-line {
-  width: 100%;
-  height: 2.38px;
-  background: #E1D4FF;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-
-.header-logo {
-  background: #D9D9D9;
-  width: 144px;
-  height: 53px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: black;
-  font-size: 11.4px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  line-height: 22px;
-  margin-left: 50px;
-}
-
-.logo-placeholder {
-  text-align: center;
-}
-
-.header-nav {
-  display: flex;
-  gap: 50px;
-  flex-wrap: wrap;
-}
-
-.header-nav a {
-  color: #2E2E2E;
-  font-size: 11.4px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  line-height: 22px;
-  text-decoration: none;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #2E2E2E;
-  font-size: 11.4px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  line-height: 22px;
-}
-
-.header-title img {
-  width: 21px;
-  height: 17.5px;
-}
-
-.header-cta {
-  background: #D9FFA7;
-  border-radius: 30px;
-  padding: 12px 64px; 
-  color: #2E2E2E;
-  font-size: 12px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  line-height: 21.7px;
-  border: none;
-  cursor: pointer;
-  margin-right: 0px;
-}
-
-.burger {
-  display: none;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-/* Адаптив для мобильных */
-@media (max-width: 767px) {
-  .header {
-    justify-content: flex-start;
-    gap: 5px;
-  }
-
-  .header-logo {
-    width: 100px;
-    height: 40px;
-    font-size: 10px;
-    
-  }
-
-  .header-nav {
-    flex-basis: 100%;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .header-nav a {
-    font-size: 10px;
-  }
-
-  .header-title {
-    font-size: 10px;
-    gap: 5px;
-  }
-
-  .header-title img {
-    width: 15px;
-    height: 12px;
-  }
-
-  .header-cta {
-    padding: 8px 40px;
-    font-size: 10px;
-  }
-}
-
-/* Для очень узких — burger */
-@media (max-width: 480px) {
-  .header-nav {
-    display: none;
-    flex-direction: column;
-    width: 100%;
-    text-align: center;
-  }
-
-  .header-nav.open {
+    position: relative;
+    background: white;
     display: flex;
-  }
-
-  .burger {
-    display: block;
-    margin-left: auto;
-  }
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    
+    padding: 10px 5vw; 
+    
+    border-bottom: 1px solid #ddd;
+    position: fixed;
+    top: 0;
+    width: 100%; 
+    z-index: 999; 
+    box-sizing: border-box;
+    height: auto;
+    gap: 10px;
+}
+.header-line {
+    width: 100%;
+    height: 2.38px;
+    background: #E1D4FF;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.header-logo {
+    background: #D9D9D9;
+    width: 144px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 11.4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 22px;
+    margin-left: 0; 
+}
+.logo-placeholder {
+    text-align: center;
+}
+.header-nav {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+.header-nav.open {
+    /* Это правило было дополнено в MQ */
+    display: flex; 
+}
+.header-nav a {
+    color: #2E2E2E;
+    font-size: 11.4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 22px;
+    text-decoration: none;
+}
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2E2E2E;
+    font-size: 11.4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 22px;
+}
+.header-title img {
+    width: 21px;
+    height: 17.5px;
+}
+.header-cta {
+    background: #D9FFA7;
+    border-radius: 30px;
+    padding: 12px 64px; 
+    color: #2E2E2E;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 21.7px;
+    border: none;
+    cursor: pointer;
+    margin-right: 0px;
 }
 
-@media (min-width: 1920px) {
-  .header { max-width: 1920px; margin: 0 auto; }
+/* Стили для нового контейнера бургера */
+.burger-container {
+    display: none; /* Скрыт по умолчанию на больших экранах */
 }
+.burger-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+.burger {
+    /* Скрываем старый элемент .burger */
+    display: none;
+}
+.mobile-cta {
+    display: none; /* Скрыта по умолчанию */
+    background: #D9FFA7;
+    border-radius: 30px;
+    padding: 12px 64px; 
+    color: #2E2E2E;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 21.7px;
+    border: none;
+    cursor: pointer;
+    margin: 20px auto 0; /* Центрируем в меню, добавляем отступ сверху */
+    width: auto; /* Не full-width, чтобы сохранить оригинальный вид */
+}
+
+
+/* --- MEDIA QUERIES --- */
+/* Фиксация контента на 1700px при ширине экрана >= 1900px */
+@media (min-width: 1900px) {
+    .header {
+        padding-left: calc(50% - 850px);
+        padding-right: calc(50% - 850px);
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+}
+
+/* Оптимизация навигации: 955px */
+@media (max-width: 975px) {
+    .header-nav {
+        gap: 33px; 
+    }
+}
+
+
+@media (max-width: 955px) {
+    .header-nav {
+        gap: 33px; 
+    }
+    
+    .header-logo {
+        width: 120px;
+        height: 45px;
+        font-size: 10px;
+    }
+    
+    .header-cta {
+        padding: 10px 40px; 
+    }
+    
+    .header-nav a,
+    .header-title {
+        font-size: 10px; 
+    }
+}
+
+/* КЛЮЧЕВОЕ ИЗМЕНЕНИЕ: Бургер и Telegram при 775px */
+@media (max-width: 795px) {
+    .header {
+        justify-content: flex-start;
+        padding: 10px 20px; 
+        gap: 15px; 
+        overflow: visible;
+    }
+    
+    .header-logo {
+        width: 100px;
+        height: 40px;
+        font-size: 10px;
+        margin-left: 0;
+    }
+    
+    .header-nav {
+        /* Скрываем навигацию */
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        padding: 20px 0;
+        border-top: 1px solid #ddd;
+        z-index: 998; /* Убеждаемся, что меню лежит над контентом */
+    }
+    
+    .header-nav.open {
+        /* ФИКС: Гарантируем, что это правило всегда срабатывает для открытия меню */
+        display: flex !important; 
+    }
+    
+    /* ОТОБРАЖАЕМ TELEGRAM (HEADER-TITLE) */
+    .header-title {
+        display: flex; 
+        margin-left: auto; /* Сдвигает Telegram и бургер-контейнер вправо */
+        margin-right: 0; 
+    }
+    
+    /* ОТОБРАЖАЕМ КОНТЕЙНЕР БУРГЕРА */
+    .burger-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px; 
+        height: 40px; 
+        cursor: pointer;
+    }
+  
+    
+}
+
+@media (max-width: 510px) {
+    .header-cta {
+        display: none !important; 
+    }
+    
+    .header-nav {
+        /* Убеждаемся, что меню адаптировано для меньших экранов, если нужно */
+        padding: 15px 0; /* Опционально: меньше padding для компактности */
+    }
+    
+    .header-nav.open .mobile-cta {
+        display: block !important; /* Показываем мобильную CTA только в открытом меню */
+    }
+}
+
+/* Адаптив для бургера */
+@media (max-width: 480px) {
+    /* Дополнительные стили, если нужны для очень узких экранов */
+}
+
 
 /* Features (новая секция под Hero) */
 .features {
@@ -930,14 +969,14 @@ html, body {
   max-width: 1920px; 
   height: 600px;
   background: white;
-  overflow: visible; /* Чтобы фон 90vw не обрезался */
+  overflow: visible; 
   margin: 0 auto;
 }
 
 .cf__bg {
   position: absolute;
   width: 90vw;
-  max-width: 1760px;
+  max-width: 1700px;
   height: 550px;
   left: 50%;
   top: 30px;

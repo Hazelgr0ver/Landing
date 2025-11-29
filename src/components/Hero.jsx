@@ -4,29 +4,23 @@ const Hero = () => {
     return (
         <section className="hero">
             <div className="hero-content">
-                
-                {/* Декоративные блоки (Рамки) - АБСОЛЮТНОЕ ПОЗИЦИОНИРОВАНИЕ */}
-                {/* 1. Серая рамка */}
+        
+                {/* Декоративная рамка 1 (Серая, полая) */}
                 <div className="hero-deco-1"></div> 
-                {/* 2. Зеленая рамка */}
-                <div className="hero-deco-2"></div> 
-
-                {/* Основной контент (Текст) - Flexbox/Центрирование */}
                 
-                {/* Блок текста 1 */}
-                <div className="hero-title-main">
-                    Прокачай свои навыки
+                {/* Декоративная рамка 2 (Зеленая, ЗАЛИВКА) */}
+                <div className="hero-deco-2">
+                    {/* 🔥 Текст теперь внутри овала */}
+                    <div className="hero-title-secondary">и будь на высоте</div> 
                 </div>
                 
-                {/* Блок текста 2 */}
-                <div className="hero-title-secondary">
-                    и будь на высоте
-                </div>
+                {/* Заголовок 1 (СВЕРХУ) */}
+                <div className="hero-title-main">Прокачай свои навыки</div>
                 
-                {/* Блок описания */}
-                <div className="hero-description">
-                    <p>ИИ изучит ваш стиль, вокальные данные и даст рекомендации</p>
-                    <p>и упражнения для улучшения качества звука</p>
+                {/* Описание (СНИЗУ) */}
+                <div className="hero-description-container">
+                    <div className="hero-description-line-1">ИИ изучит ваш стиль, вокальные данные и даст рекомендации</div>
+                    <div className="hero-description-line-2">и упражнения для улучшения качества звука</div>
                 </div>
             </div>
         </section>
