@@ -27,7 +27,7 @@ const ContactForm = () => {
           <span>Название Компании</span>
         </div>
         
-        {/* Блок контактов */}
+        {/* Блок контактов*/}
         <div className="cf__contact-info-block">
           <p className="cf__contact-info-title">По вопросам свяжитесь с нами:</p>
           <img className="cf__contact-icon cf__icon-1" src="/assets/contact-icon-1.webp" alt="Phone" />
