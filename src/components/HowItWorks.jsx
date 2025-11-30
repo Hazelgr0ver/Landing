@@ -3,7 +3,7 @@ import React from 'react';
 const HowItWorks = () => {
   return (
     // Используем класс, который будем стилизовать в CSS
-    <section className="how-it-works-complex">
+    <section id="how-it-works-complex" className="how-it-works-complex">
       {/* Темный фон */}
       <div className="hw-complex__bg" />
       

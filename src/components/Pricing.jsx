@@ -2,7 +2,7 @@ import React from 'react';
 
 const Pricing = () => {
   return (
-    <section className="pricing">
+    <section id="pricing" className="pricing">
       <h2>Тарифы</h2>
       <div className="plans">
         <div className="plan left-plan">

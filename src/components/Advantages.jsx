@@ -2,8 +2,8 @@ import React from 'react';
 
 const Advantages = () => {
   return (
-    <section className="advantages">
-      <h2>[Преимущества]</h2>
+    <section id="advantages" className="advantages">
+      <h2>Преимущества</h2>
       <div className="advantage-items">
         <div className="advantage-item">
           <div className="advantage-icon"></div>

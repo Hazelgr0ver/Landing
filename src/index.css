@@ -7,11 +7,14 @@ html, body {
   padding: 0;
   width: 100%;
   overflow-x: hidden;
+  scroll-behavior: smooth;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  scroll-padding-top: 80px;
 }
 
-/* --- СЕКЦИЯ HERO (ФОН) --- */
+/* --- БАЗОВЫЕ СТИЛИ (ДЛЯ ДЕСКТОПА) --- */
 .hero {
+    /* ... (Стили фона, width: 100vw, height: 100vh) ... */
     background-image: url('/assets/pricing-background.webp');
     background-size: cover;
     background-position: center center;
@@ -19,7 +22,7 @@ html, body {
     width: 100vw; 
     margin-left: calc(50% - 50vw); 
     position: relative; 
-    height: 100vh;
+    height: 100vh; 
     display: flex;
     justify-content: center;
     align-items: center; 
@@ -27,16 +30,39 @@ html, body {
     padding: 0 15px;
     box-sizing: border-box;
 }
+
 .hero-content {
     position: relative; 
     width: 100%;
     max-width: 1440px; 
     height: 100%; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
 }
+
+/* ❗️ НОВЫЙ КОНТЕЙНЕР, КОТОРЫЙ РУКОВОДИТ ПОТОКОМ ❗️ */
+.hero-flow-container {
+    /* Контент всегда будет сгруппирован по центру Hero-секции */
+    position: relative; 
+    display: flex;
+    flex-direction: column; /* Элементы идут строго сверху вниз */
+    align-items: flex-start; /* Выравнивание элементов по левому краю */
+    
+    /* Вертикальное позиционирование всей группы: */
+    margin: 0 auto; 
+    transform: translateY(-5vh); /* Небольшой сдвиг всей группы вверх */
+    
+    width: 65%; 
+    max-width: 900px;
+}
+
+
+/* --- 1. ГЛАВНЫЙ ЗАГОЛОВОК (В ПОТОКЕ) --- */
 .hero-title-main {
-    position: absolute;
-    left: 18.7%; 
-    top: 22.8vh; 
+    position: static; /* ❗️ ФИКС: В потоке */
+    margin-bottom: 2vw; /* Отступ, масштабируемый с шириной */
+    
     color: #2E2E2E;
     font-size: clamp(30px, 4.04vw, 68.23px);
     font-family: 'Inter', sans-serif;
@@ -45,7 +71,47 @@ html, body {
     line-height: 1.35;
     z-index: 10;
 }
+
+/* --- 2. ГРУППА ОВАЛОВ (В ПОТОКЕ) --- */
+.hero-deco-group {
+    position: relative;
+    width: 100%;
+    
+    margin-bottom: 3vw; 
+}
+
+.hero-deco-1, .hero-deco-2 {
+    position: relative; /* ❗️ ФИКС: Относительное позиционирование */
+    top: auto;
+    left: auto;
+    width: 100%; /* Занимают всю ширину группы */
+    height: 6.27vw; 
+    border-radius: 62.74px;
+    box-sizing: border-box;
+    display: block;
+}
+
+.hero-deco-1 {
+    width: 74.27%; /* Уменьшаем ширину, чтобы сохранить пропорции десктопа */
+    border: 2.11px #727272 solid;
+    z-index: 5;
+}
+
+.hero-deco-2 {
+    /* ❗️ КЛЮЧЕВОЙ ФИКС: Наложение с помощью отрицательного margin-top */
+    margin-top: calc(-1 * 6.27vw); /* Подтягиваем на высоту deco-1 */
+    margin-left: 17.7%; /* Сдвиг, чтобы сохранить пропорции десктопа */
+    
+    background: #D9FFA7;
+    border: 2.11px #2E2E2E solid;
+    z-index: 6; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .hero-title-secondary {
+    /* ... (стили остаются) ... */
     color: #2E2E2E;
     font-size: clamp(30px, 4.04vw, 73.23px);
     font-family: 'Inter', sans-serif;
@@ -56,50 +122,23 @@ html, body {
     white-space: nowrap; 
     max-width: 95%; 
 }
-.hero-deco-1, .hero-deco-2 {
-    position: absolute;
-    height: 6.27vw; 
-    border-radius: 62.74px;
-    box-sizing: border-box;
-}
-.hero-deco-1 {
-    left: 18.2%; 
-    top: 33.8vh; 
-    width: 48.27%;
-    height: 6.27vw; 
-    border: 2.11px #727272 solid;
-    z-index: 5;
-}
-.hero-deco-2 {
-    left: 30.93%; 
-    top: 33.8vh; 
-    width: 63%; 
-    height: 6.27vw;
-    background: #D9FFA7;
-    border: 2.11px #2E2E2E solid;
-    z-index: 6; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
-.hero-description-line-1 {
-    white-space: nowrap; 
-}
-
+/* --- 3. ОПИСАНИЕ (В ПОТОКЕ) --- */
 .hero-description-container {
-    position: absolute;
-    left: 22.36%;
+    position: static; /* ❗️ ФИКС: В потоке */
+    left: auto;
+    top: auto;
     
-    top: calc(35.8vh + 6.27vw);
-    
-    width: 43.07%;
+    width: 65%; /* Должен соответствовать ширине заголовка */
+    margin-left: 3.6%; /* Сдвиг для выравнивания с другими элементами */
     height: auto; 
     z-index: 10;
 }
+
 .hero-description-line-1, .hero-description-line-2 {
     color: #2E2E2E;
     font-size: 1.87vw; 
+    white-space: nowrap;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
     line-height: 1.2;
@@ -109,62 +148,160 @@ html, body {
     margin-left: 50%; 
     white-space: nowrap; 
 }
-@media (max-width: 768px) {
-    .hero-title-main { 
-        top: 15vh; 
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        text-align: center;
-    }
-    .hero-deco-1, .hero-deco-2 {
-        top: 25vh; 
-        height: 8vw; 
-        width: 90%;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-    .hero-description-container {
-        top: 37vh; 
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        text-align: center;
-    }
-    .hero-description-line-2 {
-        margin-left: 10%; 
+
+
+@media (max-width: 1100px) {
+    .hero {
+        height: auto; 
+        min-height: 70vh; 
     }
 }
-@media (min-width: 1440px) {
-    .hero-deco-1 {
-        width: 695.08px;
-        left: 262.08px; 
-        height: 90.35px;
-        top: 33.8vh;
+
+@media (max-width: 768px) {
+    .hero {
+        height: auto; 
+        min-height: 600px;
+        align-items: flex-start; 
+        padding-top: 190px; 
+        padding-bottom: 20px;
     }
-    .hero-deco-2 { 
-        width: 907.2px;
-        left: 445.39px; 
-        height: 90.35px;
-        top: 33.8vh;
+    
+    .hero-content {
+        align-items: flex-start;
+    }
+    
+    .hero-flow-container {
+        width: 95%; 
+        align-items: center; 
+        transform: none;
+    }
+    
+    .hero-title-main {
+        text-align: center;
+        margin-bottom: 10px;
+        margin-right: 50px;
+    }
+
+    .hero-deco-group {
+        width: 90%;
+        margin-bottom: 40px;
+    }
+    
+    /* Овалы: Переход на вертикальную компоновку */
+    .hero-deco-1, .hero-deco-2 {
+        height: 10vw; 
+    }
+    .hero-deco-1 {
+        width: 100%; 
+    }
+    .hero-deco-2 {
+        width: 100%;
+        margin-top: calc(-1 * 10vw); /* Используем новую высоту 12vw */
+        margin-left: 50px; /* Центрируем */
+    }
+    
+    /* Описание: Центрирование */
+    .hero-description-container {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        margin-top: -15px;
+    }
+    .hero-description-line-1, .hero-description-line-2 {
+        font-size: 15px; /* или 1rem, выберите подходящий размер */
+        
+        /* Разрешаем перенос строки, так как у нас фиксированный размер контейнера */
+        white-space: normal; 
+    }
+    
+    .hero-description-line-2 {
+        margin-left: 0;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 584px) {
+
+    .hero {
+        min-height: 60vh; 
+
+    }
+    .hero-description-line-1, .hero-description-line-2 {
+        font-size: 12px;
+        white-space: normal; 
     }
     .hero-title-main {
-        font-size: 53.11px;
-        left: 269.28px; 
-        top: 22.8vh;
+        text-align: center;
+        margin-bottom: 5px;
+        margin-right: 6px;
+        font-size: 21px;
+        
     }
+    .hero-deco-1, .hero-deco-2 {
+        height: 10vw; 
+    }
+    .hero-deco-1 {
+        width: 100%; 
+    }
+    .hero-deco-2 {
+        width: 90%;
+        margin-top: calc(-1 * 10vw); 
+        margin-left: 50px; 
+    }
+    .hero-title-secondary {
+        color: #2E2E2E;
+        font-size: clamp(21px, 2.04vw, 23.23px);
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        line-height: 1.3;
+        z-index: 10;
+        white-space: nowrap; 
+        max-width: 90%; 
+    }
+
+}
+
+
+/* --- ФИКС ДЛЯ ОЧЕНЬ ШИРОКИХ ЭКРАНОВ (> 1440px) --- */
+@media (min-width: 1440px) {
+    /* Переход на фиксированные значения, чтобы избежать бесконечного роста vw */
+    .hero-flow-container {
+        width: 900px;
+        transform: translateY(-70px);
+    }
+    
+    .hero-title-main {
+        font-size: 53.11px;
+        margin-bottom: 28.8px; /* ~2vw */
+    }
+    
+    .hero-deco-group {
+        margin-bottom: 43.2px; /* ~3vw */
+    }
+
+    .hero-deco-1 {
+        width: 668.43px; 
+        height: 90.35px;
+    }
+    .hero-deco-2 { 
+        height: 90.35px;
+        margin-top: -90.35px;
+        margin-left: 159.3px; /* ~17.7% от 900px */
+    }
+    
     .hero-title-secondary {
         font-size: 58.23px;
     }
+    
     .hero-description-container {
-        left: 321.98px;
-        width: 620.20px;
-        top: 45.6vh;
+        width: 585px; 
+        margin-left: 32.4px; /* ~3.6% от 900px */
     }
     .hero-description-line-1, .hero-description-line-2 {
         font-size: 25.73px;
     }
-    
 }
 
 /* HowItWorks */
@@ -179,7 +316,7 @@ html, body {
     margin: 0 auto;
 }
 
-/* --- ФОН (Остается абсолютным и центрированным) --- */
+/* --- ФОН  --- */
 .hw-complex__bg {
     position: absolute;
     width: 90vw;
@@ -194,7 +331,6 @@ html, body {
 
 /* --- ЛЕВЫЙ БЛОК (APP PREVIEW) --- */
 .hw-complex__app-preview {
-    /* ЦЕЛЬ: Привязать к левому краю фона (50% - 0.5 * 90vw) + 10px отступ */
     position: absolute;
     width: 700px;
     height: 500px;
@@ -307,8 +443,6 @@ html, body {
     line-height: 21.70px;
     text-align: center;
 }
-
-
 /* --- МЕДИА ЗАПРОС ДЛЯ ФИКСАЦИИ (> 1889px) --- */
 @media (min-width: 1889px) {
     /* На очень широких экранах фон фиксируется на 1700px (850px от центра) */
@@ -325,9 +459,168 @@ html, body {
         transform: translateX(calc(-850px + 740px));
     }
 }
+@media (max-width: 1330px) {
+    
+    /* УМЕНЬШАЕМ ЛЕВЫЙ БЛОК */
+    .hw-complex__app-preview {
+        width: 550px; 
+        height: 450px;
+        top: 70px; 
+        transform: translateX(calc(-0.5 * 90vw + 10px));
+    }
+    
+    /* УМЕНЬШАЕМ ПРАВЫЙ БЛОК И ПРИЖИМАЕМ ЕГО */
+    .hw-complex__content {
+        width: 450px; 
+        top: 50px; 
+        /* НОВЫЙ СДВИГ: (Левый край фона) + 590px */
+        transform: translateX(calc(-0.5 * 90vw + 590px));
+    }
 
+    /* КОРРЕКТИРУЕМ ТЕКСТ ВНУТРИ ШАГОВ */
+    .hw-complex-step__text {
+        width: 350px; 
+    }
 
+    .hw-complex__bg {
+        position: absolute;
+        height: 530px; 
+        left: 50%;
+        top: 30px;
+        background: #2E2E2E;
+        border-radius: 40px;
+    } 
+    .hw-complex__button {
+        top: 425px;
+    }
+}
 
+/* --- АДАПТАЦИЯ НА ТЕЛЕФОНЫ И ПЛАНШЕТЫ (< 1130px) --- */
+@media (max-width: 1130px) {
+    
+    /* 1. ГЛАВНЫЙ КОНТЕЙНЕР */
+    .how-it-works-complex { 
+        height: auto; 
+        /* УБИРАЕМ огромную min-height. Пусть высота зависит от контента */
+        min-height: auto; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        
+        /* padding-bottom создает отступ снизу внутри контейнера */
+        padding: 30px 0 60px 0; 
+        box-sizing: border-box;
+        position: relative; 
+        margin: 0 auto; 
+    }
+
+    /* 2. ФОН */
+    .hw-complex__bg { 
+        /* Фон растягивается на 100% высоты родителя, которая теперь зависит от контента */
+        height: 100%; 
+        /* Убираем жесткий лимит, ставим небольшой, чтобы не схлопнулся совсем */
+        min-height: 500px; 
+        
+        width: 95vw; 
+        top: 30px; /* Сдвиг сверху */
+        max-width: none; 
+        z-index: 1; 
+        
+        left: auto;
+        transform: none;
+        margin: 0 auto; 
+    }
+    
+    /* 3. ОБЩИЙ СБРОС */
+    .hw-complex__app-preview, 
+    .hw-complex__content { 
+        position: static !important; 
+        transform: none !important; 
+        left: auto !important; top: auto !important; 
+        margin: 0 auto; 
+        box-sizing: border-box;
+        z-index: 5; 
+    }
+    
+    /* 4. ЛЕВЫЙ БЛОК (APP PREVIEW) */
+    .hw-complex__app-preview {
+        width: 90%;
+        max-width: 850px; 
+        
+        aspect-ratio: 1 / 1; 
+        height: auto !important; 
+        
+        /* Отступы */
+        margin-top: 30px; /* Чуть больше отступ сверху, чтобы влезть в фон с учетом top:30px */
+        order: 1;
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #C4C4C4;
+        padding: 0; 
+        /* Для корректной работы z-index */
+        position: relative !important; 
+    }
+    
+    .app-preview__title {
+        position: static; 
+        transform: none;
+        width: 90%;
+        text-align: center;
+        font-size: 24px;
+        line-height: 1.2;
+    }
+    
+    /* 5. ПРАВЫЙ БЛОК (CONTENT) */
+    .hw-complex__content {
+        width: 90%;
+        max-width: 450px; 
+        height: auto;
+        margin-top: 10px; 
+        order: 2; 
+        /* Для корректной работы z-index */
+        position: relative !important; 
+    }
+    
+    .hw-complex__title {
+        text-align: center; 
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+    
+    .hw-complex-step__text {
+        width: auto; 
+        font-size: 16px; 
+        line-height: 20px;
+    }
+
+    /* 7. КНОПКА: ВОЗВРАЩАЕМ В ПОТОК */
+    .hw-complex__button {
+        /* ❗️ Ключевое изменение: relative вместо absolute */
+        position: relative !important; 
+        
+        /* Убираем координаты абсолютного позиционирования */
+        left: auto !important;
+        transform: none !important;
+        bottom: auto !important;
+        top: auto !important;
+        
+        /* Размеры и центрирование */
+        width: 80%; 
+        max-width: 350px; 
+        height: 55px; 
+        font-size: 16px; 
+        font-weight: 600;
+        z-index: 10; 
+        
+        /* Отступы: margin-top отталкивает от контента, margin-auto центрирует */
+        margin: 40px auto 0 auto; 
+        
+        order: 3; 
+        display: block; /* Гарантируем блочность */
+    }
+}
 /* Pricing */
 .pricing {
     padding: 50px 0;
@@ -1392,13 +1685,16 @@ html, body {
 
 /* --- Правое изображение --- */
 .footer__right-img {
-  /* width: 398.02, height: 61.01, left: 970.98, top: 40.68 */
-  position: absolute;
-  left: 971px;
-  top: 41px;
-  width: 398px;
-  height: 61px;
-  object-fit: contain;
+    
+    position: absolute;
+
+    right: 10px; 
+    left: auto; 
+    
+    top: 41px;
+    width: 398px;
+    height: 61px;
+    object-fit: contain;
 }
 
 /* --- Адаптив (Mobile/Tablet) --- */
@@ -1441,7 +1737,7 @@ html, body {
     width: 100%;
     max-width: 300px;
     text-align: center;
-    order: 4; /* Отправляем в самый низ */
+    order: 4; 
     margin-top: 10px;
   }
 

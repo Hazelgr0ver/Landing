@@ -13,7 +13,7 @@ const ContactForm = () => {
   };
 
   return (
-    <section className="contact-section">
+    <section id="contact-section" className="contact-section">
       {/* Темный фон */}
       <div className="cf__bg" />
 
