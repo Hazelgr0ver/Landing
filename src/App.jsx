@@ -11,7 +11,7 @@ import Footer from './components/Footer.jsx';
 function App() {
   return (
     <div className="App">
-      <title>Ваш Landing Page - Ключевой запрос</title> {/* SEO title */}
+      <title>Ваш Landing Page - Ключевой запрос</title> {/* SEOtitle */}
       <meta name="description" content="Описание сайта с ключевыми словами для SEO." />
       <meta name="keywords" content="ключ1, ключ2, ключ3" />
       <Header />
